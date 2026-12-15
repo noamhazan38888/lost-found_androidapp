@@ -7,10 +7,14 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -41,7 +45,11 @@ class ItemDetailsActivity : ComponentActivity() {
         itemId = intent.getStringExtra(EXTRA_ITEM_ID) ?: ""
         setContent {
             MaterialTheme {
-                ItemDetailsScreen(item = item, onEditClick = { openEdit() })
+                ItemDetailsScreen(
+                    item = item,
+                    onEditClick = { openEdit() },
+                    onBackClick = { finish() }
+                )
             }
         }
     }
@@ -60,13 +68,15 @@ class ItemDetailsActivity : ComponentActivity() {
 }
 
 @Composable
-fun ItemDetailsScreen(item: Item?, onEditClick: () -> Unit) {
+fun ItemDetailsScreen(item: Item?, onEditClick: () -> Unit, onBackClick: () -> Unit) {
     Scaffold { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
                 .padding(16.dp)
+                // Scroll, so the buttons can still be reached in landscape.
+                .verticalScroll(rememberScrollState())
         ) {
             Text(
                 text = stringResource(R.string.details_title),
@@ -92,9 +102,19 @@ fun ItemDetailsScreen(item: Item?, onEditClick: () -> Unit) {
                 } else {
                     Text(text = stringResource(R.string.details_status_not_returned))
                 }
-                Spacer(modifier = Modifier.size(16.dp))
-                Button(onClick = onEditClick) {
-                    Text(text = stringResource(R.string.edit_button))
+            }
+
+            Spacer(modifier = Modifier.size(16.dp))
+            Row {
+                // Back is always shown, so the user can leave even if the item was not found.
+                Button(onClick = onBackClick) {
+                    Text(text = stringResource(R.string.back_button))
+                }
+                if (item != null) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Button(onClick = onEditClick) {
+                        Text(text = stringResource(R.string.edit_button))
+                    }
                 }
             }
         }

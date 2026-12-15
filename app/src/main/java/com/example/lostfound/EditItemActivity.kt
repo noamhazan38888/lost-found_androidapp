@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -24,7 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -56,7 +58,9 @@ class EditItemActivity : ComponentActivity() {
                     originalId = originalId,
                     item = item,
                     onSaved = { newId -> openDetailsAfterSave(newId) },
-                    onDeleted = { openListAfterDelete() }
+                    onDeleted = { openListAfterDelete() },
+                    // Cancel: close without saving, the model is not changed.
+                    onCancel = { finish() }
                 )
             }
         }
@@ -86,15 +90,17 @@ fun EditItemScreen(
     originalId: String,
     item: Item,
     onSaved: (String) -> Unit,
-    onDeleted: () -> Unit
+    onDeleted: () -> Unit,
+    onCancel: () -> Unit
 ) {
     // The fields start with the current values of the item.
-    var title by remember { mutableStateOf(item.title) }
-    var id by remember { mutableStateOf(item.id) }
-    var phone by remember { mutableStateOf(item.phone) }
-    var location by remember { mutableStateOf(item.location) }
-    var isReturned by remember { mutableStateOf(item.isReturned) }
-    var errorText by remember { mutableStateOf("") }
+    // rememberSaveable keeps what the user typed when the screen is rotated.
+    var title by rememberSaveable { mutableStateOf(item.title) }
+    var id by rememberSaveable { mutableStateOf(item.id) }
+    var phone by rememberSaveable { mutableStateOf(item.phone) }
+    var location by rememberSaveable { mutableStateOf(item.location) }
+    var isReturned by rememberSaveable { mutableStateOf(item.isReturned) }
+    var errorText by rememberSaveable { mutableStateOf("") }
 
     val emptyIdError = stringResource(R.string.error_empty_id)
     val idUsedError = stringResource(R.string.error_id_used)
@@ -106,6 +112,8 @@ fun EditItemScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .padding(16.dp)
+                // Scroll, so the buttons can still be reached in landscape.
+                .verticalScroll(rememberScrollState())
         ) {
             Text(
                 text = stringResource(R.string.edit_title),
@@ -170,7 +178,11 @@ fun EditItemScreen(
                 }) {
                     Text(text = stringResource(R.string.save_button))
                 }
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(8.dp))
+                Button(onClick = onCancel) {
+                    Text(text = stringResource(R.string.cancel_button))
+                }
+                Spacer(modifier = Modifier.width(8.dp))
                 Button(
                     onClick = {
                         ItemRepository.deleteItem(originalId)

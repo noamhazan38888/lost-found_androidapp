@@ -11,7 +11,7 @@ Read `SPEC.md`, `CLAUDE.md` and `a2-llms.txt` first, and follow them strictly. I
 
 1. Build what SPEC.md describes: Kotlin, Jetpack Compose only, one Activity per screen, explicit Intents that pass the item id, an in-memory singleton model, a `LazyColumn` list and one static drawable. Keep the code simple and close to how a beginner Compose course teaches it.
 2. Make `./gradlew assembleDebug` pass.
-3. Use the `run` skill to launch the app on an emulator. Test adding an item, toggling it, opening details, editing (including the id) and deleting. Fix anything that's broken.
+3. Use the `run` skill to launch the app on an emulator. Test adding an item, toggling it, opening details and going back, editing (including the id), cancelling an edit, and deleting. Fix anything that's broken.
 
 Don't write log or report files to the repo. Return your report as your answer:
 - the files you changed
