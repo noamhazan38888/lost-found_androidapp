@@ -1,0 +1,49 @@
+# A2 Lost & Found App, list
+
+> Assignment 2 brief. Mobile Application Development (681180), Colman College, 2026-27 Fall semester. Lecturer: Tal Zion. Android with Jetpack Compose and agentic development with Claude Code. Pairs · Out after L5 · Due Thursday night (23:59), last week of the semester · Starts the Lost & Found App (A3 and A4 build on it). This file is the whole brief as text, for coding agents.
+
+How to use it: put this file in your project and ask your agent, for example "Read llms.txt and turn the requirements into a checklist for SPEC.md" or "Which grading points does my app not meet yet?". The brief is the reference: if the agent and the brief disagree, the brief wins. You must still understand every line you submit.
+
+A simple lost and found board with 4 screens:
+
+1. **Items list:** every reported item. Each row shows the item's picture, title, id, and a checkbox for the item's returned status. Tapping the checkbox changes the status. Tapping a row opens the item's details.
+2. **New item:** reports an item. No camera or gallery yet: use one static picture in the project for every item.
+3. **Item details:** shows the selected item.
+4. **Edit item:** update or delete the item. Every field can be changed, including the id. Make sure the data is updated correctly.
+
+An item has a title, id, contact phone, location (where it was lost or found), and returned status.
+
+[Image: The four screens]
+
+Clarifications:
+
+- The "database" is a model in memory, as in class. No real database: the data is gone when the app closes.
+- Each screen is a separate Activity, opened with an `Intent`.
+- The list is a `LazyColumn`.
+
+Plus the three files every assignment has: `SPEC.md`, `CLAUDE.md`, `REVIEW_LOG.md` (see How to work).
+
+## How to work
+
+Use Claude Code (or any agent) as much as you like, but you must understand every line you submit. Every assignment repo has three short files besides the code:
+
+- `SPEC.md`: what you are building, in half a page. Commit it before the first code.
+- `CLAUDE.md`: the rules you give the agent for this project (stack, Compose only, what it must not do).
+- `REVIEW_LOG.md`: at least **3** things the agent got wrong, how you noticed, and how you fixed it.
+
+## How to submit
+
+- A private GitHub repo, the lecturer invited, with a git tag `a1` / `a2` / `a3` / `a4` on the submitted commit.
+- `README.md` with how to run it and a link to a 1-3 minute screen recording (not the video file).
+- The course AI declaration form.
+- It builds (`./gradlew assembleDebug`). No secrets in git (`google-services.json`, keys).
+
+## Grading
+
+| Part | Points |
+| --- | --- |
+| The app works as described | 60 |
+| Code written the way it was taught in class | 25 |
+| `SPEC.md`, `CLAUDE.md` and `REVIEW_LOG.md` | 15 |
+
+You may be asked to explain any line of your code without the agent. A pair that can't gets at most 50. Late: -10 points per day, up to 3 days.
