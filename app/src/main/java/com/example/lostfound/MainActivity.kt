@@ -31,6 +31,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 class MainActivity : ComponentActivity() {
+
+    // True while a screen is opening, so a fast double tap does not open it twice.
+    private var isOpening = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -44,13 +48,23 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // We are back on this screen, so taps may open screens again.
+        isOpening = false
+    }
+
     private fun openDetails(itemId: String) {
+        if (isOpening) return
+        isOpening = true
         val intent = Intent(this, ItemDetailsActivity::class.java)
         intent.putExtra(ItemDetailsActivity.EXTRA_ITEM_ID, itemId)
         startActivity(intent)
     }
 
     private fun openNewItem() {
+        if (isOpening) return
+        isOpening = true
         startActivity(Intent(this, NewItemActivity::class.java))
     }
 }
