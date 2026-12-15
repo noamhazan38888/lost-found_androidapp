@@ -5,11 +5,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -34,15 +36,19 @@ class NewItemActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MaterialTheme {
-                // After saving, close this screen and go back to the list.
-                NewItemScreen(onSaved = { finish() })
+                NewItemScreen(
+                    // After saving, close this screen and go back to the list.
+                    onSaved = { finish() },
+                    // Back: close without saving, the model is not changed.
+                    onBackClick = { finish() }
+                )
             }
         }
     }
 }
 
 @Composable
-fun NewItemScreen(onSaved: () -> Unit) {
+fun NewItemScreen(onSaved: () -> Unit, onBackClick: () -> Unit) {
     // rememberSaveable keeps what the user typed when the screen is rotated.
     var title by rememberSaveable { mutableStateOf("") }
     var id by rememberSaveable { mutableStateOf("") }
@@ -98,27 +104,33 @@ fun NewItemScreen(onSaved: () -> Unit) {
             }
 
             Spacer(modifier = Modifier.size(16.dp))
-            Button(onClick = {
-                val newId = id.trim()
-                if (newId.isEmpty()) {
-                    errorText = emptyIdError
-                } else if (ItemRepository.idExists(newId)) {
-                    errorText = idUsedError
-                } else if (title.trim().isEmpty()) {
-                    errorText = emptyTitleError
-                } else {
-                    ItemRepository.addItem(
-                        Item(
-                            id = newId,
-                            title = title.trim(),
-                            phone = phone.trim(),
-                            location = location.trim()
+            Row {
+                Button(onClick = {
+                    val newId = id.trim()
+                    if (newId.isEmpty()) {
+                        errorText = emptyIdError
+                    } else if (ItemRepository.idExists(newId)) {
+                        errorText = idUsedError
+                    } else if (title.trim().isEmpty()) {
+                        errorText = emptyTitleError
+                    } else {
+                        ItemRepository.addItem(
+                            Item(
+                                id = newId,
+                                title = title.trim(),
+                                phone = phone.trim(),
+                                location = location.trim()
+                            )
                         )
-                    )
-                    onSaved()
+                        onSaved()
+                    }
+                }) {
+                    Text(text = stringResource(R.string.save_button))
                 }
-            }) {
-                Text(text = stringResource(R.string.save_button))
+                Spacer(modifier = Modifier.width(8.dp))
+                Button(onClick = onBackClick) {
+                    Text(text = stringResource(R.string.back_button))
+                }
             }
         }
     }

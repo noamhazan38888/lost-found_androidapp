@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew *)",
+      "Bash(./gradlew.bat *)",
+      "Bash(adb *)",
+      "Bash(*platform-tools/adb *)",
+      "Bash(*platform-tools/adb.exe *)",
+      "PowerShell(./gradlew *)",
+      "PowerShell(.\\gradlew *)",
+      "PowerShell(adb *)"
+    ]
+  }
+}
