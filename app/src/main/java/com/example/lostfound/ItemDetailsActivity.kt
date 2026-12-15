@@ -36,6 +36,9 @@ class ItemDetailsActivity : ComponentActivity() {
 
     private var itemId = ""
 
+    // True while the edit screen is opening, so a fast double tap does not open it twice.
+    private var isOpening = false
+
     // The item shown on screen. It is loaded again in onResume.
     private var item by mutableStateOf<Item?>(null)
 
@@ -56,11 +59,14 @@ class ItemDetailsActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        isOpening = false
         // Reload from the model, so we show the current data after an edit.
         item = ItemRepository.findById(itemId)
     }
 
     private fun openEdit() {
+        if (isOpening) return
+        isOpening = true
         val intent = Intent(this, EditItemActivity::class.java)
         intent.putExtra(EditItemActivity.EXTRA_ITEM_ID, itemId)
         startActivity(intent)
