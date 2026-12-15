@@ -1,0 +1,41 @@
+<resources>
+    <string name="app_name">Lost &amp; Found</string>
+
+    <!-- Items list -->
+    <string name="items_title">Lost &amp; Found items</string>
+    <string name="new_item_button">New item</string>
+    <string name="no_items">No items yet. Tap \"New item\" to add one.</string>
+    <string name="item_id_label">ID: %1$s</string>
+    <string name="returned_label">Returned</string>
+    <string name="item_picture_description">Item picture</string>
+
+    <!-- Form fields -->
+    <string name="title_field">Title</string>
+    <string name="id_field">ID</string>
+    <string name="phone_field">Contact phone</string>
+    <string name="location_field">Location</string>
+
+    <!-- Buttons -->
+    <string name="save_button">Save</string>
+    <string name="edit_button">Edit</string>
+    <string name="delete_button">Delete</string>
+
+    <!-- Screen titles -->
+    <string name="new_item_title">New item</string>
+    <string name="details_title">Item details</string>
+    <string name="edit_title">Edit item</string>
+
+    <!-- Details -->
+    <string name="details_title_value">Title: %1$s</string>
+    <string name="details_id_value">ID: %1$s</string>
+    <string name="details_phone_value">Contact phone: %1$s</string>
+    <string name="details_location_value">Location: %1$s</string>
+    <string name="details_status_returned">Status: Returned</string>
+    <string name="details_status_not_returned">Status: Not returned</string>
+    <string name="item_not_found">Item not found.</string>
+
+    <!-- Errors -->
+    <string name="error_empty_id">The ID can\'t be empty.</string>
+    <string name="error_id_used">This ID is already used by another item.</string>
+    <string name="error_empty_title">The title can\'t be empty.</string>
+</resources>

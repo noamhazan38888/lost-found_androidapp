@@ -28,3 +28,12 @@ replay_pid*
 
 # Android Studio / IntelliJ
 .idea/
+
+# Gradle / Android build output
+.gradle/
+build/
+app/build/
+local.properties
+
+# Gradle wrapper jar must be committed
+!gradle/wrapper/gradle-wrapper.jar
