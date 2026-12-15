@@ -4,6 +4,10 @@ A simple lost and found board, written in Kotlin with Jetpack Compose. Course 68
 The app has 4 screens (each one is its own Activity): Items list, New item, Item details and Edit item.
 The data is kept in memory only, so it is gone when the app closes.
 
+## Video demo
+
+Screen recording (1-3 min): https://drive.google.com/file/d/1RgFARvoW0JhrizFVw8bTyvSuu6gsy2Ip/view?usp=sharing
+
 ## How to run
 
 1. Open the project folder in Android Studio and let Gradle sync.
@@ -17,10 +21,6 @@ From the command line:
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n com.example.lostfound/.MainActivity
 ```
-
-## Video
-
-Screen recording (1-3 min): TODO: add the link here before submitting.
 
 ## Project files
 
